@@ -19,8 +19,8 @@ public final class ImageSaver {
                 throw new IllegalStateException("Не удалось создать папку в " + parent, e);
             }
             try {
-                if (ImageIO.write(image, "png", path.toFile())) {
-                    throw new IllegalStateException("Не удалось запусать в формате png");
+                if (!ImageIO.write(image, "png", path.toFile())) {
+                    throw new IllegalStateException("Не удалось записать в формате png");
                 }
             } catch (IOException e) {
                 throw new IllegalStateException("Не удалось сохранить изображение в " + output, e);
