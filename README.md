@@ -43,3 +43,47 @@ mood-cover --width 1920 --height 1080 --iterations 2500 --seed 42 --output resul
 
 **Этот файл — твой.** Опиши здесь, что получилось, как это запускать и какие
 решения ты принял. Обновление README входит в чеклист каждого merge request'а.
+
+
+
+# MR1: Однопоточный рендерер
+<p style="color: red">Что сделано:</p>
+<p style="padding-left: 50px; border: 1px solid red">Модель данных и валидация:<p>
+
+- Валидация инвариантов
+- AffineParams содержит методы transformX/transformY
+
+<p style="padding-left: 50px; border: 1px solid red">Трансформации (Variations):<p>
+
+- Реализованы 4 нелинейные трансформации: Linear, Sinusoidal, Spherical, Swirl
+- VariationFactory - фабрика, создаёт экземпляр по имени
+
+<p style="padding-left: 50px; border: 1px solid red">Ядро рендерера:<p>
+
+- PointGenerator - генерация точек через случайный выбор функции с учётом весов и стабилизацией аттрактора
+- ImageBuilder - построение BufferedImage с автоматическим масштабированием по вычисленным границам фрактала , накопление попаданий в пиксели и усреднение цвета
+- ImageSaver - сохранение в PNG через javax.imageio.ImageIO, создание родительских директорий при необходимости
+- Render - координатор, делегирует работу трём классам
+- Цветовая схема: каждая функция получает свой оттенок HSB (hue = index/totalFunctions, saturation=0.8, brightness=0.9)
+
+
+## Структура проекта:
+
+| Файл | О чём |
+| :--- | :--- |
+| `Main.java`                                          | Точка входа в программу |
+| `model/AffineParams.java`                            | Record с параметрами аффинного преобразования и методами transformX/transformY |
+| `model/FunctionConfig.java`                          | Record содержащий имя функции, вес, аффинные параметры |
+| `model/RenderConfig.java`                            | Полная конфигурация рендеринга с валидацией инвариантов |
+| `variation/Variation.java`                           | Интерфейс нелинейной трансформации |
+| `variation/LinearVariation.java`                     | Линейное преобразование |
+| `variation/SinusoidalVariation.java`                 | Синусоидальное преобразование |
+| `variation/SphericalVariation.java`                  | Свирическое преобразование |
+| `variation/SwirlVariation.java`                      | Вращение на угол r² |
+| `render/Render.java`                                 | Отвечает за управление рендеринга |
+| `render/Point.java`                                  | Record: точка фрактала (x, y, functionIndex) |
+| `render/PointGenerator.java`                         | Генерация точек через Chaos Game |
+| `render/VariationFactory.java`                       | Фабрика трансформаций по имени |
+| `render/ImageBuilder.java`                           | Построение BufferedImage с масштабированием и накоплением цвета |
+| `render/ImageSaver.java`                             | Сохраняет файл в формате png |
+| `mandatory/mr1/RendererTest.java`                    | Обязательные тесты - аффинное преобразование, 4 трансформации, PNG, seed |
