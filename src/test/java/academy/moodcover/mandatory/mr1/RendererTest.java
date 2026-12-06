@@ -9,7 +9,7 @@ import academy.moodcover.model.FunctionConfig;
 import academy.moodcover.model.RenderConfig;
 import academy.moodcover.render.Render;
 import academy.moodcover.variation.LinearVariation;
-import academy.moodcover.variation.SinosoidalVariation;
+import academy.moodcover.variation.SinusoidalVariation;
 import academy.moodcover.variation.SphericalVariation;
 import academy.moodcover.variation.SwirlVariation;
 import java.awt.image.BufferedImage;
@@ -56,7 +56,7 @@ class RendererTest {
         assertEquals(1.0, linear[0], 1e-9);
         assertEquals(1.0, linear[1], 1e-9);
 
-        double[] sinusoid = new SinosoidalVariation().apply(x, y);
+        double[] sinusoid = new SinusoidalVariation().apply(x, y);
         assertEquals(Math.sin(1.0), sinusoid[0], 1e-9);
         assertEquals(Math.sin(1.0), sinusoid[1], 1e-9);
 
