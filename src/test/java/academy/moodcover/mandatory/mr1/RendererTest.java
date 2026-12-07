@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import academy.moodcover.model.AffineParams;
 import academy.moodcover.model.FunctionConfig;
+import academy.moodcover.model.Palette;
+import academy.moodcover.model.Preset;
 import academy.moodcover.model.RenderConfig;
 import academy.moodcover.render.Render;
 import academy.moodcover.variation.LinearVariation;
@@ -30,11 +32,14 @@ class RendererTest {
                 50,
                 50,
                 500,
+                1,
                 seed,
                 output,
                 List.of(
                         new FunctionConfig("swirl", 1.0, new AffineParams(0.5, 0.0, 0.1, 0.0, 0.5, 0.1)),
-                        new FunctionConfig("sinusoidal", 0.5, new AffineParams(0.5, 0.0, 0.0, 0.0, 0.5, 0.0))));
+                        new FunctionConfig("sinusoidal", 0.5, new AffineParams(0.5, 0.0, 0.0, 0.0, 0.5, 0.0))),
+                Palette.WARM,
+                Preset.CHILL);
     }
 
     @Test
@@ -78,7 +83,6 @@ class RendererTest {
         Path oPath = tempDir.resolve("test.png");
         RenderConfig config = minConfig(oPath.toString(), 42L);
         Render.render(config);
-
         assertThat(oPath.toFile()).exists().isNotEmpty();
         BufferedImage image = ImageIO.read(oPath.toFile());
         assertThat(image).isNotNull();
@@ -93,14 +97,12 @@ class RendererTest {
         Path out2 = tempDir.resolve("test2.png");
         RenderConfig config1 = minConfig(out1.toString(), 123L);
         RenderConfig config2 = minConfig(out2.toString(), 123L);
-
         Render.render(config1);
         Render.render(config2);
         BufferedImage img1 = ImageIO.read(out1.toFile());
         BufferedImage img2 = ImageIO.read(out2.toFile());
         int[] pixel1 = img1.getRGB(0, 0, img1.getWidth(), img1.getHeight(), null, 0, img1.getWidth());
         int[] pixel2 = img2.getRGB(0, 0, img2.getWidth(), img2.getHeight(), null, 0, img2.getWidth());
-
         assertArrayEquals(pixel1, pixel2);
     }
 
@@ -111,14 +113,12 @@ class RendererTest {
         Path out2 = tempDir.resolve("testSeed2.png");
         RenderConfig config1 = minConfig(out1.toString(), 42L);
         RenderConfig config2 = minConfig(out2.toString(), 43L);
-
         Render.render(config1);
         Render.render(config2);
         BufferedImage img1 = ImageIO.read(out1.toFile());
         BufferedImage img2 = ImageIO.read(out2.toFile());
         int[] pixel1 = img1.getRGB(0, 0, img1.getWidth(), img1.getHeight(), null, 0, img1.getWidth());
         int[] pixel2 = img2.getRGB(0, 0, img2.getWidth(), img2.getHeight(), null, 0, img2.getWidth());
-
         assertThat(pixel1).isNotEqualTo(pixel2);
     }
 }
