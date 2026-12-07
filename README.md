@@ -87,3 +87,56 @@ mood-cover --width 1920 --height 1080 --iterations 2500 --seed 42 --output resul
 | `render/ImageBuilder.java`                           | Построение BufferedImage с масштабированием и накоплением цвета |
 | `render/ImageSaver.java`                             | Сохраняет файл в формате png |
 | `mandatory/mr1/RendererTest.java`                    | Обязательные тесты - аффинное преобразование, 4 трансформации, PNG, seed |
+
+
+
+
+# MR2: Конфигурация
+<p style="color: red">Что сделано:</p>
+<p style="padding-left: 50px; border: 1px solid red">Конфигурация (CLI и JSON):<p>
+
+- `CliArgs` - парсинг аргументов командной строки через picocli
+- `ConfigDto` - DTO для десериализации JSON-конфигурации
+- `ConfigMerger` - логика слияния параметров с приоритетами
+- `FunctionParser` - выделенный парсер трансформаций для CLI и JSON
+
+<p style="padding-left: 50px; border: 1px solid red">Пресеты и палитры:<p>
+
+- `Palette` - 5 цветовых схем с расчетом HSB
+- `Preset` — 4 пресета настроения, задающих базовую палитру и набор функций
+- `ImageBuilder` — обновлен для применения палитры из конфига при рендеринге
+
+<p style="padding-left: 50px; border: 1px solid red">Валидация и обработка ошибок:<p>
+
+- Расширенная валидация с понятными ошибками
+- Проверка позитивных значений размеров и итераций
+- Проверка расширения выходного файла `.png`
+
+## Структура проекта:
+
+| Файл | О чём |
+| :--- | :--- |
+| `Main.java`                                          | Точка входа в программу, парсинг CLI и загрузка JSON |
+| `cli/CliArgs.java`                                   | Описание CLI-флагов и парсинг через picocli |
+| `config/ConfigDto.java`                              | Record для хранения JSON-конфигурации |
+| `config/ConfigMerger.java`                           | Слияние параметров (CLI > JSON > Default) |
+| `config/FunctionParser.java`                         | Парсинг списка функций из CLI или JSON |
+| `model/AffineParams.java`                            | Record с параметрами аффинного преобразования |
+| `model/FunctionConfig.java`                          | Record содержащий имя функции, вес, аффинные параметры |
+| `model/RenderConfig.java`                            | Полная конфигурация рендеринга с валидацией |
+| `model/Palette.java`                                 | Перечисление палитр и генерация цветов |
+| `model/Preset.java`                                  | Перечисление пресетов и их дефолтные настройки |
+| `variation/Variation.java`                           | Интерфейс нелинейной трансформации |
+| `variation/LinearVariation.java`                     | Линейное преобразование |
+| `variation/SinusoidalVariation.java`                 | Синусоидальное преобразование |
+| `variation/SphericalVariation.java`                  | Сферическое преобразование |
+| `variation/SwirlVariation.java`                      | Вращение на угол r² |
+| `variation/HorseshoeVariation.java`                  | Трансформация подковы |
+| `render/Render.java`                                 | Отвечает за управление рендерингом |
+| `render/Point.java`                                  | Record: точка фрактала (x, y, functionIndex) |
+| `render/PointGenerator.java`                         | Генерация точек через Chaos Game |
+| `render/VariationFactory.java`                       | Фабрика трансформаций по имени |
+| `render/ImageBuilder.java`                           | Построение BufferedImage с использованием палитры |
+| `render/ImageSaver.java`                             | Сохранение файла в формате png |
+| `mandatory/mr1/RendererTest.java`                    | Обязательные тесты MR1 |
+| `mandatory/mr2/ConfigTest.java`                      | Обязательные тесты MR2 (валидация, JSON, CLI) |
