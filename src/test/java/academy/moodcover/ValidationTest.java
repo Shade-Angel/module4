@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import academy.moodcover.model.AffineParams;
 import academy.moodcover.model.FunctionConfig;
+import academy.moodcover.model.Palette;
+import academy.moodcover.model.Preset;
 import academy.moodcover.model.RenderConfig;
 import academy.moodcover.render.VariationFactory;
 import java.util.List;
@@ -20,35 +22,39 @@ class ValidatonTest {
     @Test
     @DisplayName("RenderConfig отклоняет width = 0")
     void rejectZeroWidth() {
-        assertThatThrownBy(() -> new RenderConfig(0, 50, 100, 1L, "out.png", List.of(DEFAULT_FUNCTION)))
+        assertThatThrownBy(() -> new RenderConfig(
+                        0, 50, 100, 1, 1L, "out.png", List.of(DEFAULT_FUNCTION), Palette.WARM, Preset.CHILL))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("RenderConfig отклоняет отрицательный height")
     void rejectNegativeHeight() {
-        assertThatThrownBy(() -> new RenderConfig(50, -1, 100, 1L, "out.png", List.of(DEFAULT_FUNCTION)))
+        assertThatThrownBy(() -> new RenderConfig(
+                        50, -1, 100, 1, 1L, "out.png", List.of(DEFAULT_FUNCTION), Palette.WARM, Preset.CHILL))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("RenderConfig отклоняет iterations = 0")
     void rejectZeroIterations() {
-        assertThatThrownBy(() -> new RenderConfig(50, 50, 0, 1L, "out.png", List.of(DEFAULT_FUNCTION)))
+        assertThatThrownBy(() -> new RenderConfig(
+                        50, 50, 0, 1, 1L, "out.png", List.of(DEFAULT_FUNCTION), Palette.WARM, Preset.CHILL))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("RenderConfig отклоняет output без расширения .png")
     void rejectOutputWithoutPngExtension() {
-        assertThatThrownBy(() -> new RenderConfig(50, 50, 100, 1L, "out.jpg", List.of(DEFAULT_FUNCTION)))
+        assertThatThrownBy(() -> new RenderConfig(
+                        50, 50, 100, 1, 1L, "out.jpg", List.of(DEFAULT_FUNCTION), Palette.WARM, Preset.CHILL))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     @DisplayName("RenderConfig отклоняет пустой список функций")
     void rejectEmptyFunctions() {
-        assertThatThrownBy(() -> new RenderConfig(50, 50, 100, 1L, "out.png", List.of()))
+        assertThatThrownBy(() -> new RenderConfig(50, 50, 100, 1, 1L, "out.png", List.of(), Palette.WARM, Preset.CHILL))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

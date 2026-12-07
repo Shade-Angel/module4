@@ -1,32 +1,41 @@
 package academy.moodcover.model;
 
 import java.util.List;
-import java.util.Objects;
 
 public record RenderConfig(
-        int width, int height, int iterations, long seed, String output, List<FunctionConfig> functions) {
+        int width,
+        int height,
+        int iterations,
+        int threads,
+        long seed,
+        String output,
+        List<FunctionConfig> functions,
+        Palette palette,
+        Preset preset) {
     public RenderConfig {
-        Objects.requireNonNull(output, "output не может быть null");
-        Objects.requireNonNull(functions, "output не может быть null");
-
         if (width <= 0) {
             throw new IllegalArgumentException("width должна быть > 0");
         }
-
         if (height <= 0) {
             throw new IllegalArgumentException("height должна быть > 0");
         }
-
         if (iterations <= 0) {
             throw new IllegalArgumentException("iterations должна быть > 0");
         }
-
-        if (!output.toLowerCase().endsWith(".png")) {
-            throw new IllegalArgumentException("Формат входного файла должен быть .png");
+        if (threads <= 0) {
+            throw new IllegalArgumentException("threads должна быть > 0");
         }
-
-        if (functions.isEmpty()) {
-            throw new IllegalArgumentException("Список функций не может быть пустым");
+        if (output == null || !output.endsWith(".png")) {
+            throw new IllegalArgumentException("output должен заканчиваться на .png");
+        }
+        if (functions == null || functions.isEmpty()) {
+            throw new IllegalArgumentException("functions не может быть пустым");
+        }
+        if (palette == null) {
+            throw new IllegalArgumentException("palette не может быть null");
+        }
+        if (preset == null) {
+            throw new IllegalArgumentException("preset не может быть null");
         }
     }
 }
