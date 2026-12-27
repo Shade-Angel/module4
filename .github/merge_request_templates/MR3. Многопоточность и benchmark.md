@@ -57,10 +57,6 @@ mood-cover benchmark --config config.json --threads 1,2,4,8 --output benchmark.m
 
 ## Бонусы
 
-<!--
-Из описания задания: 5 и более трансформаций, gamma correction,
-symmetry level, batch-генерация нескольких изображений,
-HTML-отчёт benchmark, публикация удачного результата с параметрами генерации.
--->
-
-- [ ] —
+- [+] - 5 видов трансформации: linear, sinusoidal, spherical, swirl, horseshoe
+- [+] - Gamma correction: логарифмическое масштабирование плотности (`log1p`) в `ImageBuilder` для видимости редких попаданий
+- [+] - HTML-отчёт benchmark: флаг `--html` генерирует HTML

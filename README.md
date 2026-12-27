@@ -140,3 +140,66 @@ mood-cover --width 1920 --height 1080 --iterations 2500 --seed 42 --output resul
 | `render/ImageSaver.java`                             | Сохранение файла в формате png |
 | `mandatory/mr1/RendererTest.java`                    | Обязательные тесты MR1 |
 | `mandatory/mr2/ConfigTest.java`                      | Обязательные тесты MR2 (валидация, JSON, CLI) |
+
+
+
+
+
+
+
+# MR3: Многопоточность и benchmark
+<p style="color: red">Что сделано:</p>
+<p style="padding-left: 50px; border: 1px solid red">Многопоточность:<p>
+
+- `PointGenerationTask` - Решает задачу генерации точек для одного потока (локальный буфер, свой Random)
+- `PointGenerator` - Распределяет итерации между потоками, сливает результаты через `future.get()` в главном потоке
+
+<p style="padding-left: 50px; border: 1px solid red">Benchmark:<p>
+
+- `BenchmarkCommand` - подкоманда CLI для запуска benchmark
+- `BenchmarkRunner` - логика замеров времени с warm-up прогоном (чтобы JIT-накладные не искажали базовое время)
+- `BenchmarkReporter` - генерация Markdown-отчёта
+- `BenchmarkResult` - record для хранения результатов замера
+
+<p style="padding-left: 50px; border: 1px solid red">Исправления рендера:<p>
+
+- `FunctionParser` — каждая функция получает свой сдвиг по окружности
+- `ImageBuilder` — логарифмическое масштабирование плотности (`log1p`) для видимости редких попаданий
+- `Preset` — каждый пресет содержит минимум 2 функции
+
+## Структура проекта:
+
+| Файл | О чём |
+| :--- | :--- |
+| `benchmark/BenchmarkCommand.java`        | Подкоманда CLI для benchmark |
+| `benchmark/BenchmarkRunner.java`         | Логика замеров времени с предварительным разгоном |
+| `benchmark/BenchmarkReporter.java`       | Генерация Markdown-отчёта |
+| `benchmark/BenchmarkResult.java`         | Record для результатов замера |
+| `render/PointGenerationTask.java`        | Задача генерации точек для одного потока |
+| `render/PointGenerator.java`             | Оркестратор многопоточной генерации |
+| `render/ImageBuilder.java`               | Построение BufferedImage с логарифмическим масштабированием |
+| `config/FunctionParser.java`             | Парсинг функций с распределёнными аффинными параметрами |
+| `model/Preset.java`                      | Пресеты с 2+ функциями |
+| `mandatory/mr3/MultithreadingTest.java`  | Обязательные тесты MR3 |
+
+## Бонусы
+
+- 5 видов трансформации: linear, sinusoidal, spherical, swirl, horseshoe
+- Gamma correction: логарифмическое масштабирование плотности (`log1p`) в `ImageBuilder` для видимости редких попаданий
+- HTML-отчёт benchmark: флаг `--html` генерирует HTML
+
+
+## Запуск
+
+```bash
+# Обычный рендер (однопоточный)
+./gradlew run --args="--width 800 --height 600 --iterations 5000 --seed 42 --output reports/result.png"
+
+# Многопоточный рендер
+./gradlew run --args="--width 1920 --height 1080 --iterations 200000 --threads 4 --seed 42 --output reports/result.png"
+
+# Benchmark-режим в формате md
+./gradlew run --args="benchmark --config config/chill.example.json --threads 1,2,4,8 --output reports/benchmark.md"
+
+# Benchmark-режим в формате html
+.\gradlew run --args="benchmark --config config/chill.example.json --threads 1,2,4,8 --output reports/benchmark.html --html"

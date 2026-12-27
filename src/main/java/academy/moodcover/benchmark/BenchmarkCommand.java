@@ -37,6 +37,11 @@ public final class BenchmarkCommand implements Runnable {
             description = "Путь к файлу отчёта")
     private String output;
 
+    @Option(
+            names = {"--html"},
+            description = "Генерирует HTML отчёт")
+    private boolean htmlReport;
+
     @Override
     public void run() {
         if (threadsList == null || output == null) {
@@ -53,8 +58,11 @@ public final class BenchmarkCommand implements Runnable {
         }
 
         List<BenchmarkResult> results = BenchmarkRunner.run(baseConfig, threadsToTest);
-        BenchmarkReporter.writeReport(results, baseConfig, Path.of(output));
-
+        if (htmlReport) {
+            BenchmarkReporter.writeHTMLReport(results, baseConfig, Path.of(output));
+        } else {
+            BenchmarkReporter.writeReport(results, baseConfig, Path.of(output));
+        }
         System.out.println("Benchmark отчёт сохранён в " + output);
     }
 
