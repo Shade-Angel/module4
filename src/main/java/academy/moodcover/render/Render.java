@@ -23,6 +23,6 @@ public final class Render {
         BufferedImage image = ImageBuilder.build(config, points);
         ImageSaver.save(image, config.output());
 
-        LOG.info("Изображение сохранено в - ", config.output());
+        LOG.info("Изображение сохранено в {}", config.output());
     }
 }

@@ -22,7 +22,7 @@ public final class VariationFactory {
             case "sinusoidal" -> new SinusoidalVariation();
             case "spherical" -> new SphericalVariation();
             case "swirl" -> new SwirlVariation();
-            case "hourseshoe" -> new HorseshoeVariation();
+            case "horseshoe" -> new HorseshoeVariation();
             default -> throw new IllegalArgumentException("Была передана неизвестная трансформация" + name);
         };
     }

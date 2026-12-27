@@ -25,7 +25,7 @@ public final class ImageBuilder {
         int width = config.width();
         int height = config.height();
 
-        double[] bounds = calcaulateBounds(points);
+        double[] bounds = calculateBounds(points);
         double minX = bounds[BOUNDS_MIN_X];
         double maxX = bounds[BOUNDS_MAX_X];
         double minY = bounds[BOUNDS_MIN_Y];
@@ -78,7 +78,7 @@ public final class ImageBuilder {
         return image;
     }
 
-    private static double[] calcaulateBounds(List<Point> points) {
+    private static double[] calculateBounds(List<Point> points) {
         double minX = Double.POSITIVE_INFINITY;
         double maxX = Double.NEGATIVE_INFINITY;
         double minY = Double.POSITIVE_INFINITY;
@@ -99,7 +99,7 @@ public final class ImageBuilder {
             }
         }
 
-        return new double[] {minX, maxY, minY, maxY};
+        return new double[] {minX, maxX, minY, maxY};
     }
 
     private static int getColor(int funcIndex, int totalFunc) {

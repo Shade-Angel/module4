@@ -54,8 +54,8 @@ public final class PointGenerator {
     }
 
     private static double[] applyFunction(FunctionConfig func, Variation variant, double x, double y) {
-        double ax = func.affine().transfromX(x, y);
-        double ay = func.affine().transfromY(x, y);
+        double ax = func.affine().transformX(x, y);
+        double ay = func.affine().transformY(x, y);
         return variant.apply(ax, ay);
     }
 }
