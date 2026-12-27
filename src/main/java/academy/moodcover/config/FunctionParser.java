@@ -20,10 +20,18 @@ public final class FunctionParser {
     private static final int IDX_E = 4;
     private static final int IDX_F = 5;
 
-    private static final AffineParams DEFAULT_PARAMS =
-            new AffineParams(DEFAULT_AFFINE, DEFAULT_ZERO, DEFAULT_ZERO, DEFAULT_ZERO, DEFAULT_AFFINE, DEFAULT_ZERO);
-
     private FunctionParser() {}
+
+    private static AffineParams defaultAffine(int index, int total) {
+        double angle = 2.0 * Math.PI * index / total;
+        return new AffineParams(
+                DEFAULT_AFFINE,
+                DEFAULT_ZERO,
+                DEFAULT_AFFINE * Math.cos(angle),
+                DEFAULT_ZERO,
+                DEFAULT_AFFINE,
+                DEFAULT_AFFINE * Math.sin(angle));
+    }
 
     public static List<FunctionConfig> parse(
             @Nullable String cliFunctions, @Nullable String cliAffine, @Nullable ConfigDto dto) {
@@ -36,24 +44,31 @@ public final class FunctionParser {
             }
             return parseJson(dto);
         }
-        return List.of(new FunctionConfig("swirl", DEFAULT_WEIGHT, DEFAULT_PARAMS));
+        return List.of(new FunctionConfig("swirl", DEFAULT_WEIGHT, defaultAffine(0, 1)));
     }
 
     private static List<FunctionConfig> parseCli(String cliFunctions, @Nullable String cliAffine) {
         if (cliFunctions.trim().isEmpty()) {
             throw new IllegalArgumentException("functions не может быть пустым");
         }
+
+        String[] names = cliFunctions.split(",");
         List<FunctionConfig> result = new ArrayList<>();
-        AffineParams affine = parseCliAffine(cliAffine);
-        for (String name : cliFunctions.split(",")) {
-            result.add(new FunctionConfig(name.trim(), DEFAULT_WEIGHT, affine));
+
+        AffineParams cliAffineParams = parseCliAffine(cliAffine);
+
+        for (int i = 0; i < names.length; i++) {
+            AffineParams affine = cliAffineParams != null ? cliAffineParams : defaultAffine(i, names.length);
+            result.add(new FunctionConfig(names[i].trim(), DEFAULT_WEIGHT, affine));
         }
+
         return result;
     }
 
+    @Nullable
     private static AffineParams parseCliAffine(@Nullable String cliAffine) {
         if (cliAffine == null) {
-            return DEFAULT_PARAMS;
+            return null;
         }
         String[] parts = cliAffine.split(",");
         if (parts.length != AFFINE_PARAMS_COUNT) {
@@ -80,7 +95,7 @@ public final class FunctionParser {
             AffineParams affine =
                     (dto.affineParams() != null && i < dto.affineParams().size())
                             ? dto.affineParams().get(i)
-                            : DEFAULT_PARAMS;
+                            : defaultAffine(i, dtoFunctions.size());
             double weight = f.weight() != null ? f.weight() : DEFAULT_WEIGHT;
             result.add(new FunctionConfig(f.name(), weight, affine));
         }

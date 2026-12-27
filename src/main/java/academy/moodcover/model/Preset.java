@@ -3,9 +3,9 @@ package academy.moodcover.model;
 import java.util.List;
 
 public enum Preset {
-    CHILL("chill", Palette.COLD, "sinusoidal"),
-    ENERGY("energy", Palette.NEON, "swirl"),
-    FOCUS("focus", Palette.PASTEL, "linear"),
+    CHILL("chill", Palette.COLD, "sinusoidal,swirl"),
+    ENERGY("energy", Palette.NEON, "swirl,horseshoe"),
+    FOCUS("focus", Palette.PASTEL, "linear,sinusoidal"),
     PARTY("party", Palette.WARM, "horseshoe,swirl");
 
     private final String name;

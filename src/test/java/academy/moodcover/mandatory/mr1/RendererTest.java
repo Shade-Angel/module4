@@ -48,8 +48,8 @@ class RendererTest {
         AffineParams params = new AffineParams(1.0, 2.0, 3.0, 4.0, 5.0, 6.0);
         double x = 10.0;
         double y = 20.0;
-        assertEquals(53.0, params.transfromX(x, y), 1e-9);
-        assertEquals(146.0, params.transfromY(x, y), 1e-9);
+        assertEquals(53.0, params.transformX(x, y), 1e-9);
+        assertEquals(146.0, params.transformY(x, y), 1e-9);
     }
 
     @Test
