@@ -10,20 +10,13 @@ public final class BenchmarkRunner {
     private BenchmarkRunner() {}
 
     public static List<BenchmarkResult> run(RenderConfig baseConfig, List<Integer> threadCounts) {
+        Render.render(withThreads(baseConfig, 1));
+
         List<BenchmarkResult> results = new ArrayList<>();
         long baseTime = -1;
 
         for (int threads : threadCounts) {
-            RenderConfig config = new RenderConfig(
-                    baseConfig.width(),
-                    baseConfig.height(),
-                    baseConfig.iterations(),
-                    threads,
-                    baseConfig.seed(),
-                    baseConfig.output(),
-                    baseConfig.functions(),
-                    baseConfig.palette(),
-                    baseConfig.preset());
+            RenderConfig config = withThreads(baseConfig, threads);
 
             long startTime = System.currentTimeMillis();
             Render.render(config);
@@ -38,5 +31,19 @@ public final class BenchmarkRunner {
         }
 
         return results;
+    }
+
+    private static RenderConfig withThreads(RenderConfig base, int threads) {
+        String pngThreads = base.output().replace(".png", "_" + threads + ".png");
+        return new RenderConfig(
+                base.width(),
+                base.height(),
+                base.iterations(),
+                threads,
+                base.seed(),
+                pngThreads,
+                base.functions(),
+                base.palette(),
+                base.preset());
     }
 }
